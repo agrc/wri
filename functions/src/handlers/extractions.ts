@@ -33,16 +33,7 @@ const FEATURE_QUERY_TIMEOUT_MS = 60000;
 const FEATURE_QUERY_VERTEX_THRESHOLD = 5000;
 
 type SerializableParam =
-  | string
-  | number
-  | boolean
-  | string[]
-  | number[]
-  | boolean[]
-  | SpatialReference
-  | object
-  | null
-  | undefined;
+  string | number | boolean | string[] | number[] | boolean[] | SpatialReference | object | null | undefined;
 
 interface FeatureServiceQueryErrorOptions {
   cause?: unknown;
@@ -218,9 +209,9 @@ export const FEATURE_SERVICE_CONFIG = {
   },
   landowner: {
     url: 'https://gis.trustlands.utah.gov/mapping/rest/services/Land_Ownership/FeatureServer/0',
-    attributes: ['owner', 'admin'] as const,
-    nameField: 'owner',
-    extraField: 'admin',
+    attributes: ['land_owner', 'land_mngr', 'st_sym'] as const,
+    nameField: 'land_owner',
+    extraField: 'land_mngr',
   },
   sgma: {
     url: 'https://services.arcgis.com/ZzrwjTRez6FJiOq4/ArcGIS/rest/services/Utah_SageGrouse_SGMAs/FeatureServer/0',

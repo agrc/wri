@@ -14,6 +14,7 @@ import * as logger from 'firebase-functions/logger';
 import { HttpsError, type CallableRequest } from 'firebase-functions/v2/https';
 import type { Knex } from 'knex';
 import { getDb } from '../database.js';
+import * as translationLayerUtil from '../translationLayerUtil.js';
 import {
   assertNoPolygonOverlap,
   canEditProject,
@@ -229,8 +230,8 @@ export const insertExtractedGis = async (
     await trx('LANDOWNER').insert({
       FeatureID: featureId,
       FeatureClass: table,
-      Owner: r['owner'],
-      Admin: r['admin'],
+      Owner: translationLayerUtil.translateLandOwnerToOwner(r['land_owner'] as string, r['land_mngr'] as string),
+      Admin: translationLayerUtil.translateLandManagerToAdmin(r['land_mngr'] as string, r['st_sym'] as string),
       Intersection: result.size,
     });
   }

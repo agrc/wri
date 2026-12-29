@@ -208,7 +208,7 @@ export const FEATURE_SERVICE_CONFIG = {
     nameField: 'NAME',
   },
   landowner: {
-    url: 'https://gis.trustlands.utah.gov/mapping/rest/services/Land_Ownership/FeatureServer/0',
+    url: 'https://gis.trustlands.utah.gov/mapping/rest/services/Land_Ownership_Agency_Web_Mercator/FeatureServer/0',
     attributes: ['land_owner', 'land_mngr', 'st_sym'] as const,
     nameField: 'land_owner',
     extraField: 'land_mngr',

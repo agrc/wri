@@ -31,7 +31,7 @@ const baseUrl = import.meta.env.VITE_GIS_BASE_URL;
 export const landOwnership = new FeatureLayer({
   title: 'Land Ownership',
   id: 'reference-land-ownership',
-  url: 'https://gis.trustlands.utah.gov/mapping/rest/services/Land_Ownership_WM/FeatureServer/0',
+  url: 'https://gis.trustlands.utah.gov/mapping/rest/services/Land_Ownership_Agency_Web_Mercator/FeatureServer/0',
   visible: false,
   opacity: 0.6,
   legendDescription: 'Owner',

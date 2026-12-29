@@ -13,6 +13,7 @@ export const translateLandOwnerToOwner = (landOwner: string, landManager: string
     return 'Federal';
   } else if (
     landOwner == 'BLM' ||
+    landOwner == 'BOP' ||
     landOwner == 'DOD' ||
     landOwner == 'DOE' ||
     landOwner == 'NPS' ||

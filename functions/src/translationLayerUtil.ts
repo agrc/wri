@@ -1,5 +1,5 @@
 export const translateLandOwnerToOwner = (landOwner: string, landManager: string) => {
-  if (landOwner == 'BIA') {
+  if (landOwner == 'BIA' || landOwner == 'NTVALL' || landOwner == 'NTVPIC') {
     return 'Tribal';
   } else if (landOwner == 'BOR') {
     if (landManager == 'STP') {
@@ -18,7 +18,28 @@ export const translateLandOwnerToOwner = (landOwner: string, landManager: string
     landOwner == 'DOE' ||
     landOwner == 'NPS' ||
     landOwner == 'USA' ||
-    landOwner == 'USFS'
+    landOwner == 'USFS' ||
+    landOwner == 'BPA' ||
+    landOwner == 'DHS' ||
+    landOwner == 'DOI' ||
+    landOwner == 'DOT' ||
+    landOwner == 'FAA' ||
+    landOwner == 'FHA' ||
+    landOwner == 'GSA' ||
+    landOwner == 'HHS' ||
+    landOwner == 'IBC' ||
+    landOwner == 'IBWC' ||
+    landOwner == 'NOAA' ||
+    landOwner == 'OTHFE' ||
+    landOwner == 'USACE' ||
+    landOwner == 'USAF' ||
+    landOwner == 'USCG' ||
+    landOwner == 'USDA' ||
+    landOwner == 'USMC' ||
+    landOwner == 'USN' ||
+    landOwner == 'USPS' ||
+    landOwner == 'USSF' ||
+    landOwner == 'VA'
   ) {
     return 'Federal';
   } else if (
@@ -26,11 +47,15 @@ export const translateLandOwnerToOwner = (landOwner: string, landManager: string
     landOwner == 'STF' ||
     landOwner == 'STL' ||
     landOwner == 'STP' ||
-    landOwner == 'STW'
+    landOwner == 'STW' ||
+    landOwner == 'STE' ||
+    landOwner == 'STOTH'
   ) {
     return 'State';
   } else if (landOwner == 'PVT' || landOwner == 'LG') {
     return 'Private';
+  } else if (landOwner == 'UND' || landOwner == 'WTR') {
+    return 'Unknown';
   } else {
     return landOwner;
   }
@@ -51,7 +76,7 @@ export const translateLandManagerToAdmin = (landManager: string, stateSymbology:
       return 'DOD';
     case 'PVT':
       return 'Private';
-    case 'STE':
+    case 'ST':
       // Data lost: OS, DNR, UDOT, and other state departments
       return 'State';
     case 'STF':
